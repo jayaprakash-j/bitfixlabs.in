@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BitFix Labs — Laptop Repair &amp; Service | Electronic City, Bangalore</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1525;
+      --surface-2: #141e33;
+      --border: rgba(56, 189, 248, 0.18);
+      --text: #eef4ff;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --orange: #fb923c;
+      --emerald: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(251, 146, 60, 0.10), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span.fix { color: var(--cyan); }
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04101d;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--orange), #f97316);
+      color: #160a02;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 54px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    h1 .grad {
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 60ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .trust-card strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .trust-card span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Hero Side Card */
+    .bench-card {
+      background: linear-gradient(180deg, rgba(20, 30, 51, 0.95), rgba(14, 21, 37, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .bench-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .bench-card .sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.88rem;
+    }
+
+    .spec-list li span:last-child {
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 58px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .sec-head {
+      margin-bottom: 28px;
+    }
+
+    .sec-head .eyebrow {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--orange);
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid rgba(251, 146, 60, 0.25);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Visit & Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .contact-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .contact-item p,
+    .contact-item a {
+      color: var(--muted);
+      font-size: 0.94rem;
+      text-decoration: none;
+      line-height: 1.65;
+    }
+
+    .contact-item a:hover {
+      color: var(--cyan);
+    }
+
+    /* Promo Banner */
+    .cta-banner {
+      margin: 12px 0 18px;
+      background: linear-gradient(120deg, rgba(34, 211, 238, 0.14), rgba(59, 130, 246, 0.14), rgba(251, 146, 60, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .foot-links a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .foot-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .trust-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="32" height="32" rx="9" fill="#0e1525" stroke="#22d3ee" stroke-width="1.8"/>
+          <rect x="12" y="12" width="16" height="16" rx="3" fill="#14233c" stroke="#fb923c" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="3" fill="#22d3ee"/>
+          <path d="M20 4V12M20 28V36M4 20H12M28 20H36" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <span class="brand-name">Bit<span class="fix">Fix</span> Labs</span>
+          <span class="brand-sub">Laptop Repair &amp; Service</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#process">How We Work</a>
+        <a href="#why-us">Why BitFix Labs</a>
+        <a href="#visit" class="btn btn-primary">Visit the Lab</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <div>
+        <div class="pill">Electronic City Phase-1, Bangalore • Chip-Level &amp; Laptop Care</div>
+        <h1>Smart Laptop Repair &amp; Service Built on <span class="grad">Real Diagnostics</span></h1>
+        <p>
+          From dead motherboards and liquid spills to worn screens, batteries, and thermal throttling—BitFix Labs
+          restores everyday and pro laptops cleanly without unnecessary part swaps.
+        </p>
+        <div class="hero-actions">
+          <a href="tel:+919187886990" class="btn btn-primary">Call +91 91878 86990</a>
+          <a href="#visit" class="btn btn-secondary">Lab Address &amp; Contact</a>
+        </div>
+        <div class="trust-row">
+          <div class="trust-card">
+            <strong>Component-First</strong>
+            <span>Board &amp; rail diagnostics</span>
+          </div>
+          <div class="trust-card">
+            <strong>Clear Estimates</strong>
+            <span>Approval before major work</span>
+          </div>
+          <div class="trust-card">
+            <strong>Data Respect</strong>
+            <span>Careful handling &amp; testing</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="bench-card">
+        <h2>What We Fix Every Week</h2>
+        <p class="sub">Common laptop issues handled at the BitFix Labs bench</p>
+        <ul class="spec-list">
+          <li><span>No Power / Dead Motherboard</span><span>Diagnosed</span></li>
+          <li><span>Liquid Spill &amp; Corrosion</span><span>Cleaned &amp; Tested</span></li>
+          <li><span>Flickering / Cracked Display</span><span>Panel &amp; Cable</span></li>
+          <li><span>Battery Drain / Charging Fault</span><span>Power &amp; Port</span></li>
+          <li><span>Overheating &amp; Fan Noise</span><span>Thermal Service</span></li>
+        </ul>
+        <a href="#visit" class="btn btn-accent" style="width:100%;">Bring Your Laptop In for a Check</a>
+      </aside>
+    </div>
+
+    <section id="services" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">Core Capabilities</div>
+          <h2>Laptop Repair &amp; Service Catalog</h2>
+          <p>Focused, reliable repairs for ultrabooks, business machines, creators, and daily-driver laptops.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">Motherboard</span>
+            <h3>Power &amp; Logic Board Repair</h3>
+            <p>Fault isolation on power rails, charging circuits, ports, and damaged components when a board won't turn on or charge properly.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Liquid Care</span>
+            <h3>Spill &amp; Corrosion Recovery</h3>
+            <p>Immediate safe teardown, thorough cleaning of sticky or corrosive residues, and circuit verification to save liquid-hit laptops.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Display &amp; Hinge</span>
+            <h3>Screens, Cables &amp; Hinges</h3>
+            <p>Replacement of damaged panels, flickering display cables, loose connectors, and stiff or broken hinge mounts.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Power &amp; I/O</span>
+            <h3>Charging Ports &amp; Batteries</h3>
+            <p>Fixing loose DC/USB-C charging ports, worn batteries, unresponsive keyboards/trackpads, and non-working USB ports.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Thermal Tune-Up</span>
+            <h3>Cooling &amp; Performance Service</h3>
+            <p>Dust removal, fresh thermal compound, fan checks, and storage/memory upgrades to stop thermal throttling and lag.</p>
+          </article>
+          <article class="card">
+            <span class="tag">System &amp; BIOS</span>
+            <h3>Boot, Firmware &amp; OS Health</h3>
+            <p>Resolving boot loops, corrupted firmware/BIOS states, and system sluggishness so your laptop starts fast and reliably.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">Simple &amp; Transparent</div>
+          <h2>How a BitFix Labs Service Works</h2>
+          <p>No guesswork or surprise bills—just clear steps from drop-off to pickup.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="tag">Step 01</span>
+            <h3>Check-In &amp; Inspection</h3>
+            <p>We log your laptop's condition, symptoms, and accessories and run structured visual and diagnostic checks.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Step 02</span>
+            <h3>Clear Estimate &amp; Approval</h3>
+            <p>You get a straightforward explanation of what's wrong and a clear cost estimate before repair work begins.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Step 03</span>
+            <h3>Repair, Stress Test &amp; Handover</h3>
+            <p>After repair and post-fix testing, you receive your repaired laptop along with a clear receipt or invoice.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">Why BitFix Labs</div>
+          <h2>Built for People Who Rely on Their Laptop</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Honest Troubleshooting</h3>
+            <p>We pinpoint the actual fault rather than guessing or replacing working parts unnecessarily.</p>
+          </div>
+          <div class="card">
+            <h3>Clean Bench Standards</h3>
+            <p>Careful handling, proper cleaning after spills, and thorough post-repair checks before return.</p>
+          </div>
+          <div class="card">
+            <h3>Clear Paperwork</h3>
+            <p>Every estimate, intake receipt, and final bill/invoice is clearly itemized for your records.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">Visit or Reach Out</div>
+          <h2>Contact BitFix Labs</h2>
+          <p>Drop by our lab in Doddathoguru, Electronic City Phase-1, or call/email before visiting.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="tag">Lab Address</span>
+            <h3>Doddathoguru, Electronic City</h3>
+            <p>
+              #31, Ground Floor, 1st Main,<br />
+              Techcity Layout, Doddathoguru,<br />
+              Electronic City Phase -1,<br />
+              Bangalore - 560100
+            </p>
+          </div>
+
+          <div class="contact-item">
+            <span class="tag">Phone &amp; WhatsApp</span>
+            <h3>Call for Quick Help</h3>
+            <p>
+              <a href="tel:+919187886990"><strong>+91 91878 86990</strong></a><br />
+              <a href="https://wa.me/919187886990" target="_blank" rel="noopener">Message on WhatsApp</a>
+            </p>
+          </div>
+
+          <div class="contact-item">
+            <span class="tag">Email</span>
+            <h3>Send Device Details</h3>
+            <p>
+              <a href="mailto:bitfixlabs@gmail.com?subject=Laptop%20Repair%20Inquiry%20-%20BitFix%20Labs"><strong>bitfixlabs@gmail.com</strong></a><br />
+              Share your laptop model &amp; issue for a quick response.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h3>Need Your Laptop Repaired or Serviced?</h3>
+            <p>Bring your device to <strong>BitFix Labs</strong> at Techcity Layout, Electronic City Phase-1 for honest diagnostics and dependable laptop repair.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="tel:+919187886990" class="btn btn-primary">Call 9187886990</a>
+            <a href="mailto:bitfixlabs@gmail.com?subject=Laptop%20Repair%20Inquiry%20-%20BitFix%20Labs" class="btn btn-secondary">Email BitFix Labs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>
+        <div><strong>BitFix Labs</strong> — Laptop Repair &amp; Service</div>
+        <div style="margin-top:4px;">#31, Ground Floor, 1st Main, Techcity Layout, Doddathoguru, Electronic City Phase -1, Bangalore - 560100</div>
+      </div>
+      <div>
+        <div>Transparent diagnostics • Quality parts &amp; workmanship</div>
+        <div class="foot-links">
+          <a href="tel:+919187886990">Phone: 9187886990</a>
+          <a href="mailto:bitfixlabs@gmail.com">bitfixlabs@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
