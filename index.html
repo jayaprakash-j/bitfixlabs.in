@@ -19,7 +19,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; font-size: 16px; }
 
     body {
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -28,7 +28,8 @@
         radial-gradient(circle at 88% 12%, rgba(234, 88, 12, 0.05), transparent 36%),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
     .container {
@@ -42,7 +43,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border-bottom: 1px solid var(--border);
     }
 
@@ -60,6 +61,7 @@
       gap: 11px;
       text-decoration: none;
       color: var(--text);
+      min-width: 0;
     }
 
     .brand-logo-wrap {
@@ -78,7 +80,8 @@
     .brand-text-stack {
       display: flex;
       flex-direction: column;
-      line-height: 1.05;
+      line-height: 1.08;
+      min-width: 0;
     }
 
     .brand-name {
@@ -88,6 +91,7 @@
       color: var(--text);
       display: inline-flex;
       align-items: flex-start;
+      white-space: nowrap;
     }
 
     .brand-name span.fix {
@@ -108,21 +112,23 @@
       color: var(--orange);
       font-weight: 700;
       margin-top: 3px;
+      white-space: nowrap;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 500;
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
     nav a:hover { color: var(--text); }
@@ -133,9 +139,10 @@
       justify-content: center;
       gap: 8px;
       padding: 11px 18px;
+      min-height: 44px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
@@ -168,10 +175,10 @@
 
     /* Hero */
     .hero {
-      padding: 64px 0 54px;
+      padding: 60px 0 50px;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
+      gap: 34px;
       align-items: center;
     }
 
@@ -181,19 +188,19 @@
       gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(8, 145, 178, 0.08);
-      border: 1px solid rgba(8, 145, 178, 0.24);
+      background: rgba(8, 145, 178, 0.09);
+      border: 1px solid rgba(8, 145, 178, 0.25);
       color: var(--cyan);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
+      font-size: clamp(1.95rem, 4.2vw, 3.3rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
       color: var(--text);
     }
 
@@ -205,22 +212,22 @@
 
     .hero p {
       color: var(--muted);
-      font-size: 1.04rem;
+      font-size: 1.03rem;
       max-width: 60ch;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .trust-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
 
     .trust-card {
@@ -232,12 +239,12 @@
 
     .trust-card strong {
       display: block;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--text);
     }
 
     .trust-card span {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
@@ -246,67 +253,69 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
     }
 
     .bench-card h2 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       margin-bottom: 6px;
       color: var(--text);
     }
 
     .bench-card .sub {
       color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 18px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
     }
 
     .spec-list {
       list-style: none;
       display: grid;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .spec-list li {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 10px 12px;
       border-radius: 10px;
       background: #ffffff;
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text);
     }
 
     .spec-list li span:last-child {
       color: var(--emerald);
       font-weight: 600;
+      flex-shrink: 0;
     }
 
     /* Sections */
     section.block {
-      padding: 58px 0;
+      padding: 54px 0;
       border-top: 1px solid var(--border);
     }
 
     .sec-head {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .sec-head .eyebrow {
       color: var(--cyan);
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
     .sec-head h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
       letter-spacing: -0.02em;
       margin-bottom: 8px;
       color: var(--text);
@@ -315,6 +324,7 @@
     .sec-head p {
       color: var(--muted);
       max-width: 62ch;
+      font-size: 0.98rem;
     }
 
     .grid-3 {
@@ -327,7 +337,7 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
       transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
@@ -340,25 +350,25 @@
 
     .tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--orange);
-      background: rgba(234, 88, 12, 0.08);
+      background: rgba(234, 88, 12, 0.09);
       border: 1px solid rgba(234, 88, 12, 0.22);
       padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .card h3 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       margin-bottom: 8px;
       color: var(--text);
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
     /* Visit & Contact Section */
@@ -366,14 +376,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .contact-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
     }
 
     .contact-item h3 {
@@ -385,9 +395,10 @@
     .contact-item p,
     .contact-item a {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       text-decoration: none;
       line-height: 1.65;
+      word-break: break-word;
     }
 
     .contact-item a strong {
@@ -401,20 +412,20 @@
 
     /* Promo Banner */
     .cta-banner {
-      margin: 12px 0 18px;
-      background: linear-gradient(120deg, rgba(8, 145, 178, 0.07), rgba(37, 99, 235, 0.07), rgba(234, 88, 12, 0.07));
+      margin: 12px 0 12px;
+      background: linear-gradient(120deg, rgba(8, 145, 178, 0.08), rgba(37, 99, 235, 0.08), rgba(234, 88, 12, 0.08));
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 34px;
+      padding: 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
     .cta-banner h3 {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       margin-bottom: 6px;
       color: var(--text);
     }
@@ -422,6 +433,7 @@
     .cta-banner p {
       color: var(--muted);
       max-width: 54ch;
+      font-size: 0.96rem;
     }
 
     .cta-actions {
@@ -435,7 +447,7 @@
       background: var(--surface);
       padding: 30px 0 40px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .foot-inner {
@@ -443,13 +455,14 @@
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
     }
 
     .foot-brand-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-bottom: 8px;
     }
 
@@ -457,7 +470,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .foot-links a {
@@ -473,6 +486,49 @@
     @media (max-width: 900px) {
       .hero, .grid-3, .contact-grid { grid-template-columns: 1fr; }
       .trust-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 0 12px;
+      }
+      .brand-logo-wrap {
+        width: 40px;
+        height: 40px;
+      }
+      .brand-name {
+        font-size: 1.08rem;
+      }
+      .brand-sub {
+        font-size: 0.64rem;
+        letter-spacing: 0.06em;
+      }
+      nav {
+        width: 100%;
+        gap: 10px;
+        justify-content: space-between;
+      }
+      nav a:not(.btn) {
+        font-size: 0.88rem;
+      }
+      nav .btn {
+        padding: 8px 12px;
+        min-height: 38px;
+        font-size: 0.86rem;
+      }
+      .hero {
+        padding: 32px 0 36px;
+        gap: 22px;
+      }
+      .hero-actions .btn,
+      .cta-actions .btn {
+        flex: 1 1 100%;
+      }
+      .cta-banner {
+        padding: 22px;
+      }
     }
   </style>
 </head>
@@ -523,7 +579,7 @@
           <span class="brand-sub">Laptop Repair &amp; Service</span>
         </div>
       </a>
-      <nav>
+      <nav aria-label="Primary Navigation">
         <a href="#services">Services</a>
         <a href="#process">How We Work</a>
         <a href="#why-us">Why BitFix Labs</a>
