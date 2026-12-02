@@ -51,74 +51,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 0;
-      gap: 16px;
+      padding: 10px 0;
+      gap: 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
       text-decoration: none;
       color: var(--text);
-      min-width: 0;
-    }
-
-    .brand-logo-wrap {
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 3px;
       flex-shrink: 0;
-    }
-
-    .brand-text-stack {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.08;
       min-width: 0;
     }
 
-    .brand-name {
-      font-weight: 800;
-      font-size: 1.18rem;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      display: inline-flex;
-      align-items: flex-start;
-      white-space: nowrap;
-    }
-
-    .brand-name span.fix {
-      color: var(--cyan);
-    }
-
-    .brand-dot {
-      color: var(--orange);
-      font-weight: 900;
-      margin-left: 1px;
-    }
-
-    .brand-sub {
+    .brand-logo-svg {
+      height: 54px;
+      width: auto;
+      max-width: 100%;
       display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--orange);
-      font-weight: 700;
-      margin-top: 3px;
-      white-space: nowrap;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
@@ -175,7 +131,7 @@
 
     /* Hero */
     .hero {
-      padding: 60px 0 50px;
+      padding: 56px 0 48px;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 34px;
@@ -445,7 +401,7 @@
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
-      padding: 30px 0 40px;
+      padding: 32px 0 40px;
       color: var(--muted);
       font-size: 0.9rem;
     }
@@ -455,15 +411,21 @@
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 24px;
     }
 
-    .foot-brand-row {
+    .foot-brand {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+      max-width: 100%;
+    }
+
+    .foot-logo-svg {
+      height: 50px;
+      width: auto;
+      max-width: 100%;
+      display: block;
     }
 
     .foot-links {
@@ -494,16 +456,8 @@
         align-items: flex-start;
         padding: 10px 0 12px;
       }
-      .brand-logo-wrap {
-        width: 40px;
-        height: 40px;
-      }
-      .brand-name {
-        font-size: 1.08rem;
-      }
-      .brand-sub {
-        font-size: 0.64rem;
-        letter-spacing: 0.06em;
+      .brand-logo-svg {
+        height: 46px;
       }
       nav {
         width: 100%;
@@ -529,55 +483,92 @@
       .cta-banner {
         padding: 22px;
       }
+      .foot-logo-svg {
+        height: 44px;
+      }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav-wrap">
-      <a href="#" class="brand" aria-label="BitFix Labs Home">
-        <div class="brand-logo-wrap">
-          <!-- Chip & Core Logo matching BitFix Labs color emblem -->
-          <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <linearGradient id="chipShellGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#1d4ed8"/>
-                <stop offset="55%" stop-color="#0284c7"/>
-                <stop offset="100%" stop-color="#06b6d4"/>
-              </linearGradient>
-              <linearGradient id="chipCoreGrad" x1="15" y1="15" x2="33" y2="33" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fb923c"/>
-                <stop offset="100%" stop-color="#ea580c"/>
-              </linearGradient>
-            </defs>
-            <!-- Top pins -->
-            <rect x="17" y="2" width="3.5" height="6" rx="1.75" fill="#0284c7"/>
-            <rect x="22.25" y="2" width="3.5" height="6" rx="1.75" fill="#0891b2"/>
-            <rect x="27.5" y="2" width="3.5" height="6" rx="1.75" fill="#06b6d4"/>
-            <!-- Bottom pins -->
-            <rect x="17" y="40" width="3.5" height="6" rx="1.75" fill="#1d4ed8"/>
-            <rect x="22.25" y="40" width="3.5" height="6" rx="1.75" fill="#0284c7"/>
-            <rect x="27.5" y="40" width="3.5" height="6" rx="1.75" fill="#0891b2"/>
-            <!-- Left pins -->
-            <rect x="2" y="17" width="6" height="3.5" rx="1.75" fill="#1d4ed8"/>
-            <rect x="2" y="22.25" width="6" height="3.5" rx="1.75" fill="#2563eb"/>
-            <rect x="2" y="27.5" width="6" height="3.5" rx="1.75" fill="#1d4ed8"/>
-            <!-- Right pins -->
-            <rect x="40" y="17" width="6" height="3.5" rx="1.75" fill="#06b6d4"/>
-            <rect x="40" y="22.25" width="6" height="3.5" rx="1.75" fill="#0891b2"/>
-            <rect x="40" y="27.5" width="6" height="3.5" rx="1.75" fill="#0284c7"/>
-            <!-- Chip package -->
-            <rect x="8.5" y="8.5" width="31" height="31" rx="6" fill="url(#chipShellGrad)"/>
-            <rect x="11.5" y="11.5" width="25" height="25" rx="4" fill="#0f172a" fill-opacity="0.14" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.2"/>
-            <!-- Inner orange core -->
-            <rect x="14.5" y="14.5" width="19" height="19" rx="3.5" fill="url(#chipCoreGrad)" stroke="#fff7ed" stroke-opacity="0.7" stroke-width="1"/>
-            <path d="M17 17.5H27" stroke="#fed7aa" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.8"/>
-          </svg>
-        </div>
-        <div class="brand-text-stack">
-          <span class="brand-name">Bit<span class="fix">Fix</span> Labs<span class="brand-dot">.</span></span>
-          <span class="brand-sub">Laptop Repair &amp; Service</span>
-        </div>
+      <a href="#" class="brand" aria-label="BitFix Labs — Laptop Repair & Service">
+        <!-- Unified BitFix Labs SVG Logo (Light Theme) -->
+        <svg class="brand-logo-svg" viewBox="0 0 430 126" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BitFix Labs Laptop Repair & Service Logo">
+          <defs>
+            <linearGradient id="chipShellHdrLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1d4ed8" />
+              <stop offset="52%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+            <linearGradient id="chipCoreHdrLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ea580c" />
+              <stop offset="52%" stop-color="#f97316" />
+              <stop offset="100%" stop-color="#fb923c" />
+            </linearGradient>
+            <linearGradient id="bitGradHdrLight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1d4ed8" />
+              <stop offset="100%" stop-color="#2563eb" />
+            </linearGradient>
+            <linearGradient id="fixGradHdrLight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0891b2" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+            <linearGradient id="ruleGradHdrLight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ea580c" />
+              <stop offset="45%" stop-color="#f59e0b" />
+              <stop offset="78%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#0891b2" />
+            </linearGradient>
+          </defs>
+
+          <!-- Chip Pins: Top -->
+          <rect x="34" y="6" width="6.5" height="15" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="52.5" y="6" width="6.5" height="15" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="71" y="6" width="6.5" height="15" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <!-- Chip Pins: Bottom -->
+          <rect x="34" y="83" width="6.5" height="15" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="52.5" y="83" width="6.5" height="15" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="71" y="83" width="6.5" height="15" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <!-- Chip Pins: Left -->
+          <rect x="6" y="29" width="15" height="6.5" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="6" y="42.5" width="15" height="6.5" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="6" y="56" width="15" height="6.5" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="6" y="69.5" width="15" height="6.5" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <!-- Chip Pins: Right -->
+          <rect x="90" y="29" width="15" height="6.5" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="90" y="42.5" width="15" height="6.5" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="90" y="56" width="15" height="6.5" rx="3.2" fill="url(#chipShellHdrLight)" />
+          <rect x="90" y="69.5" width="15" height="6.5" rx="3.2" fill="url(#chipShellHdrLight)" />
+
+          <!-- Outer Chip Body -->
+          <rect x="20" y="20" width="71" height="64" rx="13" fill="url(#chipShellHdrLight)" />
+          <!-- Inner Rim -->
+          <rect x="27" y="27" width="57" height="50" rx="9" fill="#0f172a" fill-opacity="0.16" stroke="#e0f2fe" stroke-width="1.2" />
+          <!-- Orange Core Die -->
+          <rect x="31.5" y="31.5" width="48" height="41" rx="7" fill="url(#chipCoreHdrLight)" stroke="#fff7ed" stroke-width="1.2" />
+          <!-- Subtle Gloss Highlight -->
+          <path d="M23 24 H88 L23 79 Z" fill="#ffffff" fill-opacity="0.18" />
+
+          <!-- Wordmark: BitFix -->
+          <text x="122" y="58" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="46" font-weight="800" letter-spacing="-1">
+            <tspan fill="url(#bitGradHdrLight)">Bit</tspan><tspan fill="url(#fixGradHdrLight)">Fix</tspan>
+          </text>
+
+          <!-- Wordmark: Labs. (clear vertical separation below BitFix) -->
+          <text x="122" y="97" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.6" fill="#0f172a">Labs<tspan fill="#ea580c">.</tspan></text>
+
+          <!-- Divider Rule -->
+          <line x1="12" y1="105" x2="418" y2="105" stroke="url(#ruleGradHdrLight)" stroke-width="2.2" stroke-linecap="round" />
+
+          <!-- Laptop Icon & Tagline -->
+          <g transform="translate(14, 110.5)">
+            <rect x="2" y="1" width="16" height="10.5" rx="1.6" fill="none" stroke="#0891b2" stroke-width="1.6" />
+            <rect x="4.2" y="3" width="11.6" height="6.5" rx="0.6" fill="#06b6d4" fill-opacity="0.22" />
+            <path d="M0 12.8 H20" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+          <text x="41" y="122" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.15" fill="#334155">LAPTOP REPAIR &amp; SERVICE</text>
+        </svg>
       </a>
       <nav aria-label="Primary Navigation">
         <a href="#services">Services</a>
@@ -778,15 +769,70 @@
 
   <footer>
     <div class="container foot-inner">
-      <div>
-        <div class="foot-brand-row">
-          <svg width="26" height="26" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="8.5" y="8.5" width="31" height="31" rx="6" fill="#0284c7"/>
-            <rect x="14.5" y="14.5" width="19" height="19" rx="3.5" fill="#ea580c"/>
-          </svg>
-          <strong style="color:var(--text);">BitFix Labs.</strong>
-          <span>— Laptop Repair &amp; Service</span>
-        </div>
+      <div class="foot-brand">
+        <svg class="foot-logo-svg" viewBox="0 0 430 126" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BitFix Labs Laptop Repair & Service Logo">
+          <defs>
+            <linearGradient id="chipShellFtrLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1d4ed8" />
+              <stop offset="52%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+            <linearGradient id="chipCoreFtrLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ea580c" />
+              <stop offset="52%" stop-color="#f97316" />
+              <stop offset="100%" stop-color="#fb923c" />
+            </linearGradient>
+            <linearGradient id="bitGradFtrLight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1d4ed8" />
+              <stop offset="100%" stop-color="#2563eb" />
+            </linearGradient>
+            <linearGradient id="fixGradFtrLight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0891b2" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+            <linearGradient id="ruleGradFtrLight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ea580c" />
+              <stop offset="45%" stop-color="#f59e0b" />
+              <stop offset="78%" stop-color="#94a3b8" />
+              <stop offset="100%" stop-color="#0891b2" />
+            </linearGradient>
+          </defs>
+
+          <rect x="34" y="6" width="6.5" height="15" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="52.5" y="6" width="6.5" height="15" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="71" y="6" width="6.5" height="15" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="34" y="83" width="6.5" height="15" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="52.5" y="83" width="6.5" height="15" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="71" y="83" width="6.5" height="15" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="6" y="29" width="15" height="6.5" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="6" y="42.5" width="15" height="6.5" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="6" y="56" width="15" height="6.5" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="6" y="69.5" width="15" height="6.5" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="90" y="29" width="15" height="6.5" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="90" y="42.5" width="15" height="6.5" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="90" y="56" width="15" height="6.5" rx="3.2" fill="url(#chipShellFtrLight)" />
+          <rect x="90" y="69.5" width="15" height="6.5" rx="3.2" fill="url(#chipShellFtrLight)" />
+
+          <rect x="20" y="20" width="71" height="64" rx="13" fill="url(#chipShellFtrLight)" />
+          <rect x="27" y="27" width="57" height="50" rx="9" fill="#0f172a" fill-opacity="0.16" stroke="#e0f2fe" stroke-width="1.2" />
+          <rect x="31.5" y="31.5" width="48" height="41" rx="7" fill="url(#chipCoreFtrLight)" stroke="#fff7ed" stroke-width="1.2" />
+          <path d="M23 24 H88 L23 79 Z" fill="#ffffff" fill-opacity="0.18" />
+
+          <text x="122" y="58" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="46" font-weight="800" letter-spacing="-1">
+            <tspan fill="url(#bitGradFtrLight)">Bit</tspan><tspan fill="url(#fixGradFtrLight)">Fix</tspan>
+          </text>
+
+          <text x="122" y="97" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.6" fill="#0f172a">Labs<tspan fill="#ea580c">.</tspan></text>
+
+          <line x1="12" y1="105" x2="418" y2="105" stroke="url(#ruleGradFtrLight)" stroke-width="2.2" stroke-linecap="round" />
+
+          <g transform="translate(14, 110.5)">
+            <rect x="2" y="1" width="16" height="10.5" rx="1.6" fill="none" stroke="#0891b2" stroke-width="1.6" />
+            <rect x="4.2" y="3" width="11.6" height="6.5" rx="0.6" fill="#06b6d4" fill-opacity="0.22" />
+            <path d="M0 12.8 H20" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+          <text x="41" y="122" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.15" fill="#334155">LAPTOP REPAIR &amp; SERVICE</text>
+        </svg>
         <div style="margin-top:4px;">#31, Ground Floor, 1st Main, Techcity Layout, Doddathoguru, Electronic City Phase -1, Bangalore - 560100</div>
       </div>
       <div>
