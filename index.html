@@ -687,6 +687,32 @@
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
+  <!-- Google Analytics (GA4): replace G-XXXXXXXXXX with your Measurement ID (GA4 > Admin > Data Streams) -->
+  <script>
+    (function () {
+      var GA_ID = 'G-XXXXXXXXXX';
+      if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+
+      // Track contact actions as GA4 events
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href') || '', type = null;
+        if (h.indexOf('tel:') === 0) type = 'call';
+        else if (h.indexOf('wa.me') > -1) type = 'whatsapp';
+        else if (h.indexOf('mailto:') === 0) type = 'email';
+        if (type) gtag('event', 'contact_click', { contact_method: type, link_url: h });
+      });
+    })();
+  </script>
 </head>
 <body>
   <header>
