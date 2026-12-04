@@ -2,8 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BitFix Labs — All Laptop &amp; Mac Repair &amp; Service | Electronic City, Bangalore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+  <title>BitFix Labs — Laptop &amp; MacBook Repair, IoT &amp; Hands-On Tech | Electronic City, Bengaluru</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('bitfix-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="description" content="BitFix Labs is an engineering &amp; repair lab in Electronic City Phase-1, Bengaluru: component-level laptop and MacBook repair, practical IoT solutions, and hands-on tech &amp; coding. Demystifying tech, bit by bit." />
   <style>
     :root {
       --bg: #ffffff;
@@ -16,6 +27,54 @@
       --blue: #2563eb;
       --orange: #ea580c;
       --emerald: #059669;
+      --card: #ffffff;
+      --header-bg: rgba(255, 255, 255, 0.94);
+      --border-strong: #cbd5e1;
+      --glow-1: rgba(8, 145, 178, 0.06);
+      --glow-2: rgba(234, 88, 12, 0.05);
+      --shadow: rgba(15, 23, 42, 0.06);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] { color-scheme: dark; }
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #1b2740;
+      --border: #26344d;
+      --text: #e5eaf2;
+      --muted: #9aa8bd;
+      --cyan: #22d3ee;
+      --blue: #60a5fa;
+      --orange: #fb923c;
+      --emerald: #34d399;
+      --card: #0f1729;
+      --header-bg: rgba(11, 17, 32, 0.92);
+      --border-strong: #3a4a66;
+      --glow-1: rgba(34, 211, 238, 0.07);
+      --glow-2: rgba(251, 146, 60, 0.06);
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0b1120;
+        --surface: #111a2e;
+        --surface-2: #1b2740;
+        --border: #26344d;
+        --text: #e5eaf2;
+        --muted: #9aa8bd;
+        --cyan: #22d3ee;
+        --blue: #60a5fa;
+        --orange: #fb923c;
+        --emerald: #34d399;
+        --card: #0f1729;
+        --header-bg: rgba(11, 17, 32, 0.92);
+        --border-strong: #3a4a66;
+        --glow-1: rgba(34, 211, 238, 0.07);
+        --glow-2: rgba(251, 146, 60, 0.06);
+        --shadow: rgba(0, 0, 0, 0.45);
+      }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,8 +83,8 @@
     body {
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(8, 145, 178, 0.06), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(234, 88, 12, 0.05), transparent 36%),
+        radial-gradient(circle at 12% 8%, var(--glow-1), transparent 36%),
+        radial-gradient(circle at 88% 12%, var(--glow-2), transparent 36%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -43,7 +102,7 @@
       top: 0;
       z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
     }
 
@@ -108,7 +167,7 @@
     .btn:hover { transform: translateY(-1px); }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      background: linear-gradient(135deg, #0891b2, #2563eb);
       color: #ffffff;
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
     }
@@ -124,7 +183,7 @@
     }
 
     .btn-accent {
-      background: linear-gradient(135deg, var(--orange), #f97316);
+      background: linear-gradient(135deg, #ea580c, #f97316);
       color: #ffffff;
       box-shadow: 0 8px 20px rgba(234, 88, 12, 0.18);
     }
@@ -210,7 +269,7 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 14px 36px var(--shadow);
     }
 
     .bench-card h2 {
@@ -239,7 +298,7 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: #ffffff;
+      background: var(--card);
       border: 1px solid var(--border);
       font-size: 0.9rem;
       color: var(--text);
@@ -290,18 +349,18 @@
     }
 
     .card {
-      background: #ffffff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 4px 16px var(--shadow);
       transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
 
     .card:hover {
       border-color: rgba(8, 145, 178, 0.45);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+      box-shadow: 0 12px 28px var(--shadow);
     }
 
     .tag {
@@ -445,47 +504,187 @@
       text-decoration: underline;
     }
 
-    @media (max-width: 900px) {
-      .hero, .grid-3, .contact-grid { grid-template-columns: 1fr; }
-      .trust-row { grid-template-columns: 1fr; }
+    /* Brochure-derived additions */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 34px; align-items: start; }
+    .story p { color: var(--muted); margin-bottom: 14px; font-size: 0.98rem; max-width: 64ch; }
+    .story p strong { color: var(--text); }
+    .quote {
+      border-left: 4px solid var(--cyan);
+      background: rgba(8, 145, 178, 0.07);
+      border-radius: 0 14px 14px 0;
+      padding: 18px 20px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .bridge {
+      display: flex; align-items: stretch; justify-content: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-top: 18px;
+    }
+    .bridge .node {
+      flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 10px; text-align: center; font-size: 0.88rem; color: var(--muted);
+      display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    }
+    .bridge .node strong { color: var(--text); font-size: 0.95rem; }
+    .bridge .node.mid { border-color: var(--cyan); background: rgba(8, 145, 178, 0.07); }
+    .bridge .node.mid strong { color: var(--cyan); }
+    .bridge .arrow { align-self: center; color: var(--orange); font-weight: 700; }
+    .pillar { border-top: 4px solid var(--blue); }
+    .pillar.p2 { border-top-color: var(--cyan); }
+    .pillar.p3 { border-top-color: var(--orange); }
+    .pillar .tag.blue { color: var(--blue); background: rgba(37,99,235,.09); border-color: rgba(37,99,235,.22); }
+    .pillar .tag.cyan { color: var(--cyan); background: rgba(8,145,178,.09); border-color: rgba(8,145,178,.25); }
+    .num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 8px; color: #fff; font-weight: 700;
+      font-size: 0.9rem; margin-bottom: 10px; background: var(--blue);
+    }
+    .num.o { background: var(--orange); }
+    .strip {
+      margin-top: 22px; text-align: center; font-weight: 600; font-size: 0.95rem;
+      background: rgba(234, 88, 12, 0.07); border: 1px solid rgba(234, 88, 12, 0.2);
+      border-radius: 14px; padding: 14px 18px; color: var(--text);
+    }
+    .strip .dot { color: var(--orange); padding: 0 6px; }
+    .phase { border-left: 4px solid var(--blue); }
+    .phase.p2 { border-left-color: var(--cyan); }
+    .phase.p3 { border-left-color: var(--orange); }
+    .phase .eyebrow-s { font-size: 0.76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+    .phase.p2 .eyebrow-s { color: var(--cyan); }
+    .phase.p3 .eyebrow-s { color: var(--orange); }
+    .roadmap-note {
+      margin-top: 20px; text-align: center; font-weight: 600; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px;
+    }
+    .arch {
+      margin-top: 22px; border: 1px dashed var(--border-strong); border-radius: 14px; padding: 12px 16px;
+      text-align: center; font-size: 0.9rem; color: var(--muted);
+    }
+    .arch strong { color: var(--text); }
+    .site-tagline { color: var(--cyan); font-weight: 600; font-style: italic; margin-bottom: 14px; }
+    .logo-labs { fill: var(--text); }
+    .logo-sub { fill: var(--muted); }
+    .theme-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .theme-toggle:hover { background: var(--surface-2); transform: translateY(-1px); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .theme-toggle svg { width: 20px; height: 20px; }
+    .theme-toggle .i-sun { display: none; }
+    :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+    :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle .i-sun { display: block; }
+      :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
     }
 
+    /* ===== Responsive & in-app browser hardening ===== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { -webkit-tap-highlight-color: transparent; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+    img, svg, video { max-width: 100%; }
+    section[id] { scroll-margin-top: 84px; }
+    .hero > *, .split > *, .grid-2 > *, .grid-3 > *, .contact-grid > * { min-width: 0; }
+    h1, h2, h3, p, li { overflow-wrap: break-word; }
+    header { -webkit-backdrop-filter: blur(12px); padding-top: env(safe-area-inset-top); }
+    footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 10px; cursor: pointer;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    }
+    .menu-toggle svg { width: 22px; height: 22px; }
+    .menu-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .spec-list li { flex-wrap: wrap; }
+
+    /* Tablet and below: collapse nav into a menu */
+    @media (max-width: 980px) {
+      .menu-toggle { display: inline-flex; }
+      .theme-toggle { width: 44px; height: 44px; }
+      .nav-right { gap: 10px; }
+      nav#primaryNav {
+        display: none;
+        position: absolute; left: 0; right: 0; top: 100%;
+        flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 4px;
+        padding: 12px 4% 16px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 18px 30px var(--shadow);
+        max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto;
+      }
+      nav#primaryNav.open { display: flex; }
+      nav#primaryNav a:not(.btn) { padding: 13px 8px; font-size: 1rem; border-radius: 8px; border-bottom: 1px solid var(--border); }
+      nav#primaryNav a:not(.btn):active { background: var(--surface); }
+      nav#primaryNav .btn { margin-top: 8px; width: 100%; }
+    }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 0 36px; gap: 28px; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .grid-2, .split { grid-template-columns: 1fr; }
+      section.block { padding: 44px 0; }
+      .hero p, .sec-head p { max-width: none; }
+    }
+
+    /* Phone */
     @media (max-width: 640px) {
-      .nav-wrap {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 10px 0 12px;
-      }
-      .brand-logo-svg {
-        height: 46px;
-      }
-      nav {
-        width: 100%;
-        gap: 10px;
-        justify-content: space-between;
-      }
-      nav a:not(.btn) {
-        font-size: 0.88rem;
-      }
-      nav .btn {
-        padding: 8px 12px;
-        min-height: 38px;
-        font-size: 0.86rem;
-      }
-      .hero {
-        padding: 32px 0 36px;
-        gap: 22px;
-      }
-      .hero-actions .btn,
-      .cta-actions .btn {
-        flex: 1 1 100%;
-      }
-      .cta-banner {
-        padding: 22px;
-      }
-      .foot-logo-svg {
-        height: 44px;
-      }
+      html { font-size: 15.5px; }
+      .container { width: 90%; }
+      .brand-logo-svg { height: 44px; }
+      .hero { padding: 28px 0 30px; gap: 22px; }
+      .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3 > :last-child:nth-child(odd), .contact-grid > :last-child:nth-child(odd) { grid-column: auto; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn, .cta-actions .btn { width: 100%; flex: 1 1 100%; }
+      .trust-row { grid-template-columns: 1fr; gap: 10px; }
+      .bench-card { padding: 18px; }
+      .card, .contact-item { padding: 18px; }
+      section.block { padding: 36px 0; }
+      .sec-head { margin-bottom: 18px; }
+      .cta-banner { padding: 22px; border-radius: 16px; }
+      .cta-actions { width: 100%; flex-direction: column; }
+      .strip { font-size: 0.88rem; line-height: 1.9; }
+      .strip .dot { display: none; }
+      .strip { display: grid; gap: 2px; }
+      .foot-inner { flex-direction: column; gap: 18px; }
+      .bridge { flex-direction: column; }
+      .bridge .arrow { transform: rotate(90deg); }
+    }
+
+    /* Very small phones */
+    @media (max-width: 360px) {
+      .brand-logo-svg { height: 38px; }
+      h1 { font-size: 1.7rem; }
+      .btn { padding: 11px 14px; font-size: 0.9rem; }
+    }
+
+    /* Short landscape phones: don't let the sticky header eat the screen */
+    @media (max-height: 480px) and (orientation: landscape) {
+      header { position: static; }
+      section[id] { scroll-margin-top: 12px; }
+    }
+
+    /* Touch devices: no sticky hover lift */
+    @media (hover: none) {
+      .card:hover, .btn:hover, .theme-toggle:hover { transform: none; box-shadow: none; }
+      .card:hover { border-color: var(--border); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -556,7 +755,7 @@
           </text>
 
           <!-- Wordmark: Labs. (clear vertical separation below BitFix) -->
-          <text x="122" y="97" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.6" fill="#0f172a">Labs<tspan fill="#ea580c">.</tspan></text>
+          <text x="122" y="97" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.6" class="logo-labs">Labs<tspan fill="#ea580c">.</tspan></text>
 
           <!-- Divider Rule -->
           <line x1="12" y1="105" x2="418" y2="105" stroke="url(#ruleGradHdrLight)" stroke-width="2.2" stroke-linecap="round" />
@@ -567,27 +766,40 @@
             <rect x="4.2" y="3" width="11.6" height="6.5" rx="0.6" fill="#06b6d4" fill-opacity="0.22" />
             <path d="M0 12.8 H20" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" />
           </g>
-          <text x="41" y="122" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.15" fill="#334155">LAPTOP REPAIR &amp; SERVICE</text>
+          <text x="41" y="122" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.15" class="logo-sub">LAPTOP REPAIR &amp; SERVICE</text>
         </svg>
       </a>
-      <nav aria-label="Primary Navigation">
-        <a href="#services">Services</a>
-        <a href="#process">How We Work</a>
-        <a href="#why-us">Why BitFix Labs</a>
-        <a href="#visit" class="btn btn-primary">Visit the Lab</a>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="Primary Navigation" id="primaryNav">
+          <a href="#services">Services</a>
+          <a href="#process">How We Work</a>
+          <a href="#why-us">Principles</a>
+          <a href="#story">Our Story</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#visit" class="btn btn-primary">Visit the Lab</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
     <div class="container hero">
       <div>
-        <div class="pill">Electronic City Phase-1, Bangalore • All Laptops &amp; MacBook Care</div>
-        <h1>All Laptop &amp; Mac Repair Built on <span class="grad">Real Diagnostics</span></h1>
+        <div class="pill">Engineering &amp; Repair Lab • Electronic City Phase-1, Bengaluru</div>
+        <h1>Laptop &amp; Mac Repair Built on <span class="grad">Root-Cause Diagnostics</span></h1>
+        <div class="site-tagline">Demystifying tech, bit by bit.</div>
         <p>
-          We repair all kinds of laptops—including <strong>Mac (MacBook Air &amp; MacBook Pro)</strong>, Windows, gaming,
-          business, and ultrabook models—from dead logic boards and liquid spills to worn screens, batteries, and
-          thermal throttling without unnecessary part swaps.
+          Honest diagnostics, everyday connected systems, and hands-on engineering—built to bridge the gap between code
+          and the hardware that runs it. We repair <strong>MacBook Air &amp; Pro</strong>, Windows, gaming, and business
+          laptops at the component level—from dead logic boards and liquid spills to worn screens, batteries, and
+          thermal throttling—without unnecessary full-board or full-part swaps.
         </p>
         <div class="hero-actions">
           <a href="tel:+919187886990" class="btn btn-primary">Call +91 91878 86990</a>
@@ -595,16 +807,16 @@
         </div>
         <div class="trust-row">
           <div class="trust-card">
-            <strong>All Laptops &amp; Mac</strong>
-            <span>MacBook, Windows &amp; gaming</span>
+            <strong>Root-Cause</strong>
+            <span>Circuit-level diagnostics</span>
           </div>
           <div class="trust-card">
-            <strong>Clear Estimates</strong>
-            <span>Approval before major work</span>
+            <strong>Practical IoT</strong>
+            <span>Smart &amp; connected systems</span>
           </div>
           <div class="trust-card">
-            <strong>Data Respect</strong>
-            <span>Careful handling &amp; testing</span>
+            <strong>Hands-On</strong>
+            <span>Code &amp; hardware learning</span>
           </div>
         </div>
       </div>
@@ -623,12 +835,40 @@
       </aside>
     </div>
 
+    <section id="what-we-do" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">What We Do Today</div>
+          <h2>Practical Care &amp; Engineering Under One Roof</h2>
+          <p>Three connected strands of work, all grounded in the same bench-level understanding of hardware.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card pillar">
+            <span class="tag blue">Diagnostics</span>
+            <h3>Laptop &amp; MacBook Repair</h3>
+            <p>Component-level troubleshooting and repair for Mac (MacBook Air &amp; Pro), Windows, gaming, and business laptops—covering dead logic boards, liquid spills, displays, hinges, charging ports, batteries, thermal servicing, and BIOS/OS health.</p>
+          </article>
+          <article class="card pillar p2">
+            <span class="tag cyan">Connected</span>
+            <h3>IoT &amp; Smart Security</h3>
+            <p>Practical sensor, microcontroller, automation, and connected monitoring setups designed for everyday homes, offices, and prototypes.</p>
+          </article>
+          <article class="card pillar p3">
+            <span class="tag">Hands-On</span>
+            <h3>Tech &amp; Coding</h3>
+            <p>Hands-on sessions and practical exploration connecting coding fundamentals with real hardware, firmware, and IoT workflows.</p>
+          </article>
+        </div>
+        <div class="arch"><strong>All Major Architectures:</strong> MacBook Air &amp; Pro • Windows Ultrabooks • Gaming &amp; Workstations</div>
+      </div>
+    </section>
+
     <section id="services" class="block">
       <div class="container">
         <div class="sec-head">
-          <div class="eyebrow">Core Capabilities</div>
-          <h2>All Laptop &amp; Mac Repair Catalog</h2>
-          <p>Focused, reliable repairs for all laptop brands and models—including MacBook, Windows, gaming, business, and everyday laptops.</p>
+          <div class="eyebrow">Phase 1 • Trusted Local Care</div>
+          <h2>Laptop &amp; Mac Repair Catalog</h2>
+          <p>Everyday laptop and MacBook repair for Bengaluru—traced to the circuit and component level instead of defaulting to unnecessary swaps.</p>
         </div>
         <div class="grid-3">
           <article class="card">
@@ -676,42 +916,114 @@
           <div class="card">
             <span class="tag">Step 01</span>
             <h3>Check-In &amp; Inspection</h3>
-            <p>We log your laptop or Mac's condition, symptoms, and accessories and run structured visual and diagnostic checks.</p>
+            <p>We log your laptop or Mac's condition, symptoms, and accessories in a transparent intake log, then run a structured inspection.</p>
           </div>
           <div class="card">
             <span class="tag">Step 02</span>
             <h3>Clear Estimate &amp; Approval</h3>
-            <p>You get a straightforward explanation of what's wrong and a clear cost estimate before repair work begins.</p>
+            <p>You get a plain-language explanation of what's wrong and an upfront estimate before any major repair work begins.</p>
           </div>
           <div class="card">
             <span class="tag">Step 03</span>
             <h3>Repair, Stress Test &amp; Handover</h3>
-            <p>After repair and post-fix testing, you receive your repaired laptop or Mac along with a clear receipt or invoice.</p>
+            <p>After repair and thorough post-fix stress testing, you receive your repaired laptop or Mac along with a clear receipt or invoice.</p>
           </div>
         </div>
+        <div class="strip">Plain-English answers<span class="dot">•</span>No surprise charges<span class="dot">•</span>Tested before handover</div>
       </div>
     </section>
 
     <section id="why-us" class="block">
       <div class="container">
         <div class="sec-head">
-          <div class="eyebrow">Why BitFix Labs</div>
-          <h2>Built for People Who Rely on Their Laptop or Mac</h2>
+          <div class="eyebrow">Principles &amp; Guidelines</div>
+          <h2>How We Work at the Bench</h2>
+          <p>Four commitments we hold ourselves to on every device that comes through the lab.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="num">1</span>
+            <h3>Root-Cause Diagnostics Over Guesswork</h3>
+            <p>We trace faults down to the circuit and component level instead of defaulting to unnecessary full-board or full-part swaps.</p>
+          </div>
+          <div class="card">
+            <span class="num">2</span>
+            <h3>Clear Estimate Before Major Work</h3>
+            <p>Every device goes through structured inspection, followed by a plain-language explanation and upfront estimate before repairs begin.</p>
+          </div>
+          <div class="card">
+            <span class="num">3</span>
+            <h3>Respect for Hardware &amp; Data</h3>
+            <p>Clean bench handling, thorough post-repair stress testing, and careful stewardship of your device and data.</p>
+          </div>
+          <div class="card">
+            <span class="num o">4</span>
+            <h3>Clear, Itemized Paperwork</h3>
+            <p>Transparent intake logs, estimates, and receipts/invoices for every service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="block">
+      <div class="container split">
+        <div class="story">
+          <div class="sec-head">
+            <div class="eyebrow">Why BitFix Labs Exists</div>
+            <h2>Bringing Code Back to the Machine</h2>
+          </div>
+          <div class="quote">“How do we reconnect with the physical machines we rely on every single day?”</div>
+          <p>
+            After two decades in software and application development—watching layers of abstraction and AI move us
+            further from the physical hardware executing every instruction—that question sparked a return to real
+            electronics and systems.
+          </p>
+          <p>
+            From laptops and smartphones to vehicles and smart appliances, electronics shape modern life, yet most
+            people have no clear window into how they work or how to fix them.
+          </p>
+          <p>
+            <strong>BitFix Labs</strong> was created in Electronic City Phase-1 to close that gap—demystifying
+            technology bit by bit through honest repair, practical IoT, and accessible hands-on learning.
+          </p>
+        </div>
+        <div>
+          <div class="bridge" aria-label="BitFix Labs bridges software and hardware">
+            <div class="node"><strong>Software &amp; AI</strong><span>Code &amp; Logic</span></div>
+            <div class="arrow">↔</div>
+            <div class="node mid"><strong>BitFix Labs</strong><span>The Bridge</span></div>
+            <div class="arrow">↔</div>
+            <div class="node"><strong>Hardware</strong><span>Circuits &amp; Devices</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">Our Vision &amp; Roadmap</div>
+          <h2>Growing Capability, Step by Step</h2>
+          <p>BitFix Labs is built as a long-term engineering journey—moving beyond simple part replacement toward deeper self-reliance.</p>
         </div>
         <div class="grid-3">
-          <div class="card">
-            <h3>Honest Troubleshooting</h3>
-            <p>We pinpoint the actual fault rather than guessing or replacing working parts unnecessarily.</p>
+          <div class="card phase">
+            <div class="eyebrow-s">Phase 1 • Today</div>
+            <h3>Trusted Local Care</h3>
+            <p>Serving everyday laptop and MacBook repair needs in Bengaluru, with thoughtful expansion into related devices over time.</p>
           </div>
-          <div class="card">
-            <h3>Clean Bench Standards</h3>
-            <p>Careful handling, proper cleaning after spills, and thorough post-repair checks before return.</p>
+          <div class="card phase p2">
+            <div class="eyebrow-s">Phase 2 • Next</div>
+            <h3>Practical IoT &amp; System Software</h3>
+            <p>Building reliable everyday and commercial IoT solutions while strengthening low-level OS, firmware, and system-programming craft.</p>
           </div>
-          <div class="card">
-            <h3>Clear Paperwork</h3>
-            <p>Every estimate, intake receipt, and final bill/invoice is clearly itemized for your records.</p>
+          <div class="card phase p3">
+            <div class="eyebrow-s">Phase 3 • Long-Term</div>
+            <h3>Ground-Up Hardware Know-How</h3>
+            <p>Cultivating practical electronics literacy and homegrown hardware product capability.</p>
           </div>
         </div>
+        <div class="roadmap-note">Every repair we complete today directly fuels hands-on R&amp;D and local hardware learning.</div>
       </div>
     </section>
 
@@ -720,7 +1032,7 @@
         <div class="sec-head">
           <div class="eyebrow">Visit or Reach Out</div>
           <h2>Contact BitFix Labs</h2>
-          <p>Drop by our lab in Doddathoguru, Electronic City Phase-1 with any laptop—including MacBook—or call/email before visiting.</p>
+          <p>Whether you have a laptop or MacBook that needs honest diagnostics, an IoT idea to build, or an interest in hands-on tech and coding—stop by or reach out.</p>
         </div>
 
         <div class="contact-grid">
@@ -731,13 +1043,13 @@
               #31, Ground Floor, 1st Main,<br />
               Techcity Layout, Doddathoguru,<br />
               Electronic City Phase -1,<br />
-              Bangalore - 560100
+              Bengaluru - 560100
             </p>
           </div>
 
           <div class="contact-item">
             <span class="tag">Phone &amp; WhatsApp</span>
-            <h3>Call for Quick Help</h3>
+            <h3>Call or Message for Quick Help</h3>
             <p>
               <a href="tel:+919187886990"><strong>+91 91878 86990</strong></a><br />
               <a href="https://wa.me/919187886990" target="_blank" rel="noopener">Message on WhatsApp</a>
@@ -745,16 +1057,82 @@
           </div>
 
           <div class="contact-item">
-            <span class="tag">Email</span>
+            <span class="tag">Email &amp; Web</span>
             <h3>Send Device Details</h3>
             <p>
               <a href="mailto:bitfixlabs@gmail.com?subject=Laptop%20or%20Mac%20Repair%20Inquiry%20-%20BitFix%20Labs"><strong>bitfixlabs@gmail.com</strong></a><br />
-              Share your Mac or laptop model &amp; issue for a quick response.
+              Website: <a href="https://bitfixlabs.in" target="_blank" rel="noopener"><strong>bitfixlabs.in</strong></a><br />
+              Share your device model &amp; issue for a quick response.
             </p>
           </div>
         </div>
 
         <div class="cta-banner">
           <div>
-            <h3>Need Any Laptop or Mac Repaired or Serviced?</h3>
-            <p>Bring your MacBook, Windows, or gaming laptop to <strong>BitFix Labs</strong> at Techcity Layout, Electronic City Phase-1
+            <h3>Walk In or Connect Online</h3>
+            <p>Visit <strong>bitfixlabs.in</strong> or message us with your device model &amp; issue—at <strong>BitFix Labs</strong>, Techcity Layout, Electronic City Phase-1, Bengaluru.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="tel:+919187886990" class="btn btn-primary">Call +91 91878 86990</a>
+            <a href="https://wa.me/919187886990" target="_blank" rel="noopener" class="btn btn-accent">WhatsApp Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div class="foot-brand">
+        <strong style="color:var(--text);font-size:1.05rem;">BitFix Labs<span style="color:var(--orange);">.</span></strong>
+        <span style="color:var(--cyan);font-style:italic;font-weight:600;">Demystifying tech, bit by bit.</span>
+        <span>Engineering &amp; Repair Lab • Laptop Repair • IoT Solutions • Tech &amp; Coding</span>
+        <span>#31, Ground Floor, 1st Main, Techcity Layout, Doddathoguru,<br />Electronic City Phase-1, Bengaluru – 560100</span>
+        <div class="foot-links">
+          <a href="tel:+919187886990">+91 91878 86990</a>
+          <a href="mailto:bitfixlabs@gmail.com">bitfixlabs@gmail.com</a>
+          <a href="https://bitfixlabs.in" target="_blank" rel="noopener">bitfixlabs.in</a>
+        </div>
+      </div>
+      <div>© <span id="yr">2026</span> BitFix Labs. All rights reserved.</div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    (function () {
+      var nav = document.getElementById('primaryNav');
+      var mb = document.getElementById('menuToggle');
+      function set(open) {
+        nav.classList.toggle('open', open);
+        mb.setAttribute('aria-expanded', String(open));
+        mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      mb.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+      document.addEventListener('click', function (e) {
+        if (nav.classList.contains('open') && !e.target.closest('header')) set(false);
+      });
+      window.addEventListener('resize', function () { if (window.innerWidth > 980) set(false); });
+    })();
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function isDark() {
+        var t = root.getAttribute('data-theme');
+        return t ? t === 'dark' : mq.matches;
+      }
+      function sync() { btn.setAttribute('aria-pressed', String(isDark())); }
+      btn.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('bitfix-theme', next); } catch (e) {}
+        sync();
+      });
+      if (mq.addEventListener) mq.addEventListener('change', sync);
+      sync();
+    })();
+  </script>
+</body>
+</html>
